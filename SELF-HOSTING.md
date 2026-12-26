@@ -73,6 +73,10 @@ AUTH_SECRET="generate-a-random-secret"
 
 # Optional: AI-powered semantic search
 OPENAI_API_KEY="your-openai-api-key"
+
+# Error reporting: production builds send errors to prompts.chat's Sentry
+# project unless this is false. It is read when the app is built.
+NEXT_PUBLIC_SENTRY_ENABLED=false
 ```
 
 ## Installation
@@ -181,6 +185,7 @@ export default defineConfig({
     categories: true,
     tags: true,
     aiSearch: false,  // Requires OPENAI_API_KEY
+    promptEnhancer: false,  // Prompt Enhancer on /developers + /api/improve-prompt (requires OPENAI_API_KEY)
   },
 
   // Homepage

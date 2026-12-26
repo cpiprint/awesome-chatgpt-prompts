@@ -132,6 +132,7 @@ All variables are prefixed with `PCHAT_` to avoid conflicts.
 | `PCHAT_FEATURE_AI_SEARCH` | `features.aiSearch` | Enable AI search | `false` |
 | `PCHAT_FEATURE_AI_GENERATION` | `features.aiGeneration` | Enable AI generation | `false` |
 | `PCHAT_FEATURE_MCP` | `features.mcp` | Enable MCP features | `false` |
+| `PCHAT_FEATURE_PROMPT_ENHANCER` | `features.promptEnhancer` | Enable the Prompt Enhancer on `/developers` and `/api/improve-prompt` (requires `OPENAI_API_KEY`) | `true` |
 
 ## System Environment Variables
 
@@ -141,6 +142,8 @@ All variables are prefixed with `PCHAT_` to avoid conflicts.
 | `DATABASE_URL` | PostgreSQL connection string | Set in compose.yml |
 | `DIRECT_URL` | Direct PostgreSQL URL (bypasses poolers) | Same as DATABASE_URL |
 | `PORT` | Host port mapping | `4444` |
+
+Error reporting to Sentry is off in the published image (`NEXT_PUBLIC_SENTRY_ENABLED=false` in `docker/Dockerfile`), so your instance sends nothing to prompts.chat's Sentry project. Next.js fixes this value when it builds the app, so setting it at runtime has no effect.
 
 ## Production Setup
 
